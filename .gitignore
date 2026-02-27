@@ -1,0 +1,10 @@
+# Ignorar volumes de dados locais (muito pesados e não devem ir pro repositório)
+mariadb_data/
+db_data/
+moodledata/
+moodle_data/
+html/
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db

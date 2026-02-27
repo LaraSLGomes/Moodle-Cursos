@@ -1,0 +1,25 @@
+services:
+  db:
+    image: docker.io/library/mariadb:10.6
+    environment:
+      - MARIADB_ROOT_PASSWORD=moodlepass
+      - MARIADB_DATABASE=moodle
+      - MARIADB_USER=moodleuser
+      - MARIADB_PASSWORD=moodlepass
+    command: ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - moodle_data:/var/www/moodledata
+    depends_on:
+      - db
+
+# Isso avisa ao Podman para ele mesmo gerenciar as pastas com permissões Linux
+volumes:
+  db_data:
+  moodle_data:
